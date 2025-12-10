@@ -1,0 +1,81 @@
+/* 
+   Global Styles & Animation Utilities 
+   Compensating for missing tailwindcss-animate plugin in CDN environment
+*/
+
+/* Custom Scrollbar for Webkit (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #111827; /* gray-900 */
+}
+::-webkit-scrollbar-thumb {
+  background: #374151; /* gray-700 */
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5563; /* gray-600 */
+}
+
+/* 
+   Animation Keyframes 
+   Restores functionality for 'animate-in fade-in slide-in-from-top-1' 
+*/
+
+.animate-in {
+  animation-duration: 200ms;
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fade-in {
+  animation-name: fadeIn;
+}
+
+.slide-in-from-top-1 {
+  --tw-enter-translate-y: -0.25rem;
+  animation-name: slideInFromTop;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInFromTop {
+  from {
+    transform: translateY(var(--tw-enter-translate-y, -0.25rem));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* Level Up Glow Animation */
+.level-up-glow {
+  animation: levelUpGlow 2s infinite;
+}
+
+@keyframes levelUpGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(234, 179, 8, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(234, 179, 8, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(234, 179, 8, 0);
+  }
+}
+
+/* Component-specific utility classes */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #374151 #111827;
+}
